@@ -1,0 +1,8 @@
+data/
+*.log
+*.pid
+*.lock
+.decide-only
+.conn
+node_modules/
+.DS_Store

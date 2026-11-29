@@ -1,0 +1,80 @@
+{
+  "name": "capy-connect",
+  "version": "1.8.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "description": "把 Capy 模型接入 DeepSeek Harness：OpenAI 兼容网关 + 设备隧道，工具由 DSH 执行；含 8 个 Capy 管理工具与手机/桌面双端面板",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings-plugins",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "Capy 连接",
+      "en": "Capy Connect"
+    },
+    "icon": "power",
+    "contributes": {
+      "panels": [
+        {
+          "id": "capy-connect-panel",
+          "title": {
+            "zh": "Capy 连接",
+            "en": "Capy Connect"
+          },
+          "icon": "power",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        },
+        {
+          "id": "capy-threads-panel",
+          "title": {
+            "zh": "Capy 线程",
+            "en": "Capy Threads"
+          },
+          "icon": "chat",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-ui-settings-plugins": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-locale": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.1.7-rc.1 <0.3.0-0",
+    "react": "^18.2.0"
+  }
+}
