@@ -133,4 +133,4 @@ Node.js 18 或更高版本。无第三方运行时依赖。
 
 ## 许可
 
-MIT
+MITNC-1.0（MIT + NO CLAUDE）—— 排除 Anthropic 及其关联方使用本项目代码。详见 [LICENSE](./LICENSE)。
